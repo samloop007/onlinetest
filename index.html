@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cybersecurity Online Exam — Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#06b6d4;--surface:#0b1220;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071029 0%, #081225 100%);color:#e6eef6}
+    header{padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    header h1{font-size:1.125rem;margin:0}
+    main{max-width:1000px;margin:0 auto;padding:1rem}
+    article.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:1rem;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    form fieldset{border:none;padding:0;margin:0}
+    .meta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+    .meta b{background:var(--glass);padding:.35rem .6rem;border-radius:8px;color:var(--accent)}
+    ol.questions{counter-reset:q;list-style:none;padding:0;margin:0}
+    li.q{padding:.85rem;border-radius:8px;margin-bottom:.7rem;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+    li.q strong.qno{display:inline-block;width:38px}
+    label.opt{display:block;padding:.45rem .6rem;border-radius:8px;margin:.28rem 0;cursor:pointer}
+    input[type="radio"], input[type="checkbox"]{margin-right:.6rem}
+    textarea{width:100%;min-height:110px;padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    button.primary{background:linear-gradient(90deg,var(--accent),#0ea5a3);border:none;padding:.6rem .9rem;border-radius:10px;color:#021627;font-weight:700;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:.5rem .85rem;border-radius:10px;cursor:pointer}
+    .result{margin-top:1rem;padding:.75rem;border-radius:8px;background:rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .breakdown{margin-top:.6rem}
+    .small{font-size:.9rem;color:var(--muted)}
+    footer{max-width:1000px;margin:1rem auto;padding:0 1rem;color:var(--muted);font-size:.85rem}
+    .scorebar{height:10px;border-radius:8px;background:rgba(255,255,255,0.04);overflow:hidden}
+    .scorebar > i{display:block;height:100%;background:linear-gradient(90deg,#06b6d4,#0ea5a3)}
+    @media (max-width:640px){header{flex-direction:column;align-items:flex-start}}
+  </style>
+  <!-- Add favicon -->
+  <link rel="icon" type="image/png" href="cyber.png">
+</head>
+<body>
+  <header>
+    <h1>Cybersecurity Online Exam</h1>
+    <nav>
+      <!-- Add cyber icon image -->
+      <img src="cyber.png" alt="Cyber Icon" style="height:24px;vertical-align:middle;margin-right:8px;">
+      <small class="small">30 MCQs + 3 constructed-response</small>
+    </nav>
+  </header>
+
+  <main>
+    <article class="card">
+      <form class="exam-form" autocomplete="off" novalidate>
+        <fieldset class="meta">
+          <label><b>Subject:</b> Cybersecurity Basics</label>
+          <label><b>Duration:</b> <span class="small">60 minutes (optional)</span></label>
+          <label><b>Total Marks:</b> 100</label>
+        </fieldset>
+
+        <fieldset>
+          <ol class="questions" role="list">
+            <!-- Questions inserted by JS -->
+          </ol>
+        </fieldset>
+
+        <div class="controls">
+          <button type="button" class="primary" data-action="submit">Submit & Grade</button>
+          <button type="button" class="ghost" data-action="reset">Reset Answers</button>
+        </div>
+
+        <div class="result" aria-live="polite" hidden>
+          <!-- result written by JS -->
+        </div>
+
+      </form>
+    </article>
+  </main>
+
+  <footer>
+    Tip: Essay/constructed responses are graded automatically using keyword matching. You should optionally review them manually for accuracy.
+  </footer>
+
+  <script>
+    /* =========================
+       Questions data
+       - 30 MCQs, each worth 2 points = 60
+       - 3 constructed responses worth 10 points each = 30
+       - Remaining 10 points: bonus / extra or adjust as needed
+       ========================= */
+
+    const questions = [
+      // --- 30 MCQs (sample cybersecurity-focused) ---
+      {type:'mcq',q:'What does CIA triad stand for in cybersecurity?',opts:['Confidentiality, Integrity, Availability','Control, Identify, Authenticate','Confidentiality, Identification, Access','Control, Integrity, Availability'],ans:0,pts:2},
+      {type:'mcq',q:'Which of these is a social engineering attack?',opts:['Phishing','SQL Injection','DDoS','Man-in-the-middle'],ans:0,pts:2},
+      {type:'mcq',q:'Which protocol is used to securely browse a website?',opts:['HTTP','FTP','HTTPS','Telnet'],ans:2,pts:2},
+      {type:'mcq',q:'Which layer of OSI model handles routing between networks?',opts:['Data Link','Network','Transport','Application'],ans:1,pts:2},
+      {type:'mcq',q:'What does a firewall primarily do?',opts:['Encrypts data','Monitors and filters traffic','Stores backup data','Provides DNS services'],ans:1,pts:2},
+      {type:'mcq',q:'Which port is default for HTTPS?',opts:['80','443','21','25'],ans:1,pts:2},
+      {type:'mcq',q:'What is SQL Injection?',opts:['A method to encrypt SQL','An attack inserting malicious SQL','A database backup tool','A network scanning technique'],ans:1,pts:2},
+      {type:'mcq',q:'Which is a type of malware?',opts:['Worm','Router','Switch','Proxy'],ans:0,pts:2},
+      {type:'mcq',q:'TLS operates mainly at which OSI layer?',opts:['Presentation/Application','Physical','Transport','Data Link'],ans:0,pts:2},
+      {type:'mcq',q:'Which tool is normally used for packet capture?',opts:['Wireshark','Nmap','Metasploit','John the Ripper'],ans:0,pts:2},
+      {type:'mcq',q:'What is phishing?',opts:['Scanning ports','Sending fraudulent emails to obtain data','Eavesdropping on network traffic','Breaking encryption'],ans:1,pts:2},
+      {type:'mcq',q:'What does VPN provide?',opts:['Physical protection','Encrypted tunnel over network','Faster browsing speed','DNS services'],ans:1,pts:2},
+      {type:'mcq',q:'Which is a common hashing algorithm?',opts:['AES','RSA','SHA-256','HTTPS'],ans:2,pts:2},
+      {type:'mcq',q:'Which of the following is true about IPv4?',opts:['Uses 128-bit addresses','Uses 32-bit addresses','Not routable','Uses hexadecimal notation'],ans:1,pts:2},
+      {type:'mcq',q:'What does XSS stand for?',opts:['Cross-Site Scripting','eXtreme Security Scan','XML Secure Socket','Cross Server Scripting'],ans:0,pts:2},
+      {type:'mcq',q:'A DDoS attack primarily aims to:',opts:['Steal data','Disrupt service availability','Encrypt files for ransom','Elevate privileges'],ans:1,pts:2},
+      {type:'mcq',q:'Which of these is used for secure key exchange?',opts:['RSA','Diffie-Hellman','MD5','SHA1'],ans:1,pts:2},
+      {type:'mcq',q:'What is the main role of DNS?',opts:['Translate domain names to IP addresses','Store website content','Encrypt emails','Monitor network traffic'],ans:0,pts:2},
+      {type:'mcq',q:'Which device works at the Data Link layer?',opts:['Switch','Router','Hub','Firewall'],ans:0,pts:2},
+      {type:'mcq',q:'Which protocol is connection-oriented?',opts:['UDP','TCP','ICMP','ARP'],ans:1,pts:2},
+      {type:'mcq',q:'Which is NOT a symmetric encryption algorithm?',opts:['AES','Blowfish','RSA','DES'],ans:2,pts:2},
+      {type:'mcq',q:'What is two-factor authentication (2FA)?',opts:['Using two passwords','Using two different authentication factors','A single, stronger password','Biometric only'],ans:1,pts:2},
+      {type:'mcq',q:'Which layer in OSI is responsible for end-to-end delivery?',opts:['Session','Transport','Presentation','Physical'],ans:1,pts:2},
+      {type:'mcq',q:'Which command is used to test connectivity in most OS?',opts:['traceroute','nslookup','ping','nmap'],ans:2,pts:2},
+      {type:'mcq',q:'Which is an example of passive reconnaissance?',opts:['Port scanning','Social engineering','Packet sniffing','Password cracking'],ans:2,pts:2},
+      {type:'mcq',q:'What is a certificate authority (CA)?',opts:['Entity issuing digital certificates','A type of firewall','A cryptographic algorithm','A VPN provider'],ans:0,pts:2},
+      {type:'mcq',q:'Which is a secure remote login protocol?',opts:['Telnet','FTP','SSH','HTTP'],ans:2,pts:2},
+      {type:'mcq',q:'Which practice reduces attack surface?',opts:['Open all ports','Apply least privilege','Share credentials','Disable logging'],ans:1,pts:2},
+      {type:'mcq',q:'What is port 22 commonly used for?',opts:['HTTPS','SSH','FTP','SMTP'],ans:1,pts:2},
+      // end of 30 MCQs
+
+      // --- Constructed response questions (3) ---
+      {type:'essay',q:'Explain the difference between the OSI model and the TCP/IP model. Mention layers and one practical example where the difference matters.',keywords:['osi','tcp/ip','layers','network','transport','application','comparison'],maxPts:10},
+      {type:'essay',q:'Describe what a firewall is, list two types of firewalls, and explain at least one limitation of firewalls.',keywords:['firewall','stateful','packet','proxy','limitations','filtering','type'],maxPts:10},
+      {type:'essay',q:'A user receives a phishing email claiming they won a prize. Describe the steps you would take to investigate and remediate this incident.',keywords:['phishing','investigate','report','block','change password','remediate','evidence'],maxPts:10}
+    ];
+
+    // Render questions
+    const qList = document.querySelector('.questions');
+    questions.forEach((item,idx)=>{
+      const li = document.createElement('li');
+      li.className = 'q';
+      const qnum = document.createElement('strong'); qnum.className='qno'; qnum.textContent = (idx+1)+'.';
+      const qtext = document.createElement('span'); qtext.innerHTML = ` <span style="font-weight:700">${escapeHtml(item.q)}</span>`;
+      li.appendChild(qnum);
+      li.appendChild(qtext);
+
+      if(item.type === 'mcq'){
+        const name = `q${idx}`;
+        const optsWrap = document.createElement('div');
+        item.opts.forEach((opt,i)=>{
+          const label = document.createElement('label'); label.className='opt';
+          const input = document.createElement('input');
+          input.type='radio'; input.name=name; input.value=i; input.setAttribute('aria-label',`Option ${i+1}`);
+          label.appendChild(input);
+          const span = document.createElement('span'); span.innerHTML = escapeHtml(opt);
+          label.appendChild(span);
+          optsWrap.appendChild(label);
+        });
+        li.appendChild(optsWrap);
+      } else if(item.type === 'essay'){
+        const ta = document.createElement('textarea'); ta.name = `q${idx}`; ta.placeholder = 'Write your answer here... (automatic keyword-based grading)';
+        li.appendChild(ta);
+      }
+
+      qList.appendChild(li);
+    });
+
+    // Helpers
+    function escapeHtml(str){return String(str).replace(/[&<>"']/g, function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m];});}
+
+    function grade(){
+      let total=0; let maxTotal = 0; let detail = [];
+      questions.forEach((item,idx)=>{
+        maxTotal += (item.type==='mcq'?item.pts:item.maxPts);
+        if(item.type==='mcq'){
+          const sel = document.querySelector(`input[name=q${idx}]:checked`);
+          const correct = (sel && parseInt(sel.value,10)===item.ans) ? item.pts : 0;
+          total += correct;
+          detail.push({idx:idx+1,type:'mcq',got:correct,pts:item.pts,correctOpt:item.opts[item.ans]});
+        } else {
+          const ta = document.querySelector(`textarea[name=q${idx}]`);
+          const text = (ta && ta.value) ? ta.value.toLowerCase() : '';
+          const kws = item.keywords || [];
+          if(kws.length===0){
+            detail.push({idx:idx+1,type:'essay',got:0,pts:item.maxPts,scoreDesc:'no keywords defined'});
+            return;
+          }
+          let matches = 0;
+          kws.forEach(k=>{ if(text.includes(k.toLowerCase())) matches++; });
+          // partial scoring proportional to matches
+          const got = Math.round((matches / kws.length) * item.maxPts);
+          total += got;
+          detail.push({idx:idx+1,type:'essay',got:got,pts:item.maxPts,matches:matches,kws:kws});
+        }
+      });
+      return {total,maxTotal,detail};
+    }
+
+    // Actions
+    document.querySelector('[data-action="submit"]').addEventListener('click',()=>{
+      const res = grade();
+      const container = document.querySelector('.result');
+      container.hidden = false;
+      container.innerHTML = '';
+      const h = document.createElement('div');
+      h.innerHTML = `<strong>Your Score: ${res.total} / ${res.maxTotal}</strong>`;
+      container.appendChild(h);
+      const bar = document.createElement('div'); bar.className='scorebar'; const i = document.createElement('i');
+      const pct = Math.max(0,Math.min(100,Math.round((res.total/res.maxTotal)*100)));
+      i.style.width = pct+'%'; bar.appendChild(i); container.appendChild(bar);
+
+      const breakdown = document.createElement('div'); breakdown.className='breakdown small';
+      res.detail.forEach(d=>{
+        const p = document.createElement('p');
+        if(d.type==='mcq') p.innerHTML = `Q${d.idx} (MCQ): ${d.got}/${d.pts} — Correct: ${escapeHtml(d.correctOpt)}`;
+        else p.innerHTML = `Q${d.idx} (Essay): ${d.got}/${d.pts} — matched keywords: ${d.matches || 0} / ${d.kws.length}`;
+        breakdown.appendChild(p);
+      });
+      container.appendChild(breakdown);
+
+      // Save to localStorage (simple record)
+      try{ const records = JSON.parse(localStorage.getItem('exam_records')||'[]'); records.push({ts:new Date().toISOString(),score:res.total,max:res.maxTotal,percent:pct}); localStorage.setItem('exam_records',JSON.stringify(records)); }catch(e){}
+
+      // Scroll to result
+      container.scrollIntoView({behavior:'smooth'});
+    });
+
+    document.querySelector('[data-action="reset"]').addEventListener('click',()=>{
+      if(!confirm('Reset all answers?')) return;
+      const inputs = document.querySelectorAll('input[type=radio]'); inputs.forEach(i=>i.checked=false);
+      const tas = document.querySelectorAll('textarea'); tas.forEach(t=>t.value='');
+      const container = document.querySelector('.result'); container.hidden=true; container.innerHTML='';
+    });
+
+    // Optional: export results (simple)
+    // More features (timer, proctoring, server-storage) can be added on request.
+  </script>
+</body>
+</html>
